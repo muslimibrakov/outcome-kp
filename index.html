@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUTCOME — Коммерческое предложение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Unbounded:wght@300;400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #F65624;
+    --black: #0D0D0D;
+    --white: #FFFFFF;
+    --gray: #1A1A1A;
+    --gray2: #2A2A2A;
+    --muted: #888;
+    --light: #F5F3EF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  nav .logo-svg { height: 18px; width: auto; }
+  nav .nav-cta {
+    background: var(--orange);
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s;
+  }
+  nav .nav-cta:hover { opacity: 0.85; }
+
+  /* SECTIONS */
+  section { position: relative; overflow: hidden; }
+
+  /* ======================== HERO ======================== */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    background: var(--black);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(246,86,36,0.12) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+    background-image: linear-gradient(var(--white) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--white) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    position: relative; z-index: 1;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(246,86,36,0.12);
+    border: 1px solid rgba(246,86,36,0.3);
+    border-radius: 40px;
+    padding: 7px 18px;
+    font-size: 11px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 300;
+    color: var(--orange);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s ease forwards;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--orange);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.4; transform:scale(1.5); }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    opacity: 0; animation: fadeUp 0.9s 0.5s ease forwards;
+  }
+  .hero-title span { color: var(--orange); }
+  .hero-sub {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(13px, 1.5vw, 18px);
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 28px;
+    max-width: 500px;
+    line-height: 1.7;
+    opacity: 0; animation: fadeUp 0.9s 0.7s ease forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 48px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 0.9s ease forwards;
+  }
+  .btn-primary {
+    background: var(--orange); color: var(--white);
+    padding: 16px 36px; border-radius: 50px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 40px rgba(246,86,36,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 50px rgba(246,86,36,0.5); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+    padding: 16px 36px; border-radius: 50px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px; font-weight: 300; letter-spacing: 0.04em;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--orange); background: rgba(246,86,36,0.06); }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 80px;
+    opacity: 0; animation: fadeUp 0.9s 1.1s ease forwards;
+  }
+  .stat-box {
+    background: var(--gray);
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.3s;
+  }
+  .stat-box:hover { background: var(--gray2); }
+  .stat-box:first-child { border-radius: 16px 0 0 16px; }
+  .stat-box:last-child { border-radius: 0 16px 16px 0; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; color: var(--orange); line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px; color: var(--muted);
+    margin-top: 6px; font-weight: 300;
+    font-family: 'Unbounded', sans-serif;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeIn 1s 1.5s ease forwards;
+  }
+  .hero-scroll span { font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; font-family: 'Unbounded', sans-serif; }
+  .scroll-line {
+    width: 1px; height: 48px; background: linear-gradient(to bottom, var(--orange), transparent);
+    animation: scrollLine 2s infinite;
+  }
+  @keyframes scrollLine {
+    0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;}
+  }
+
+  /* ======================== WHO WE ARE ======================== */
+  #who {
+    padding: 120px 48px;
+    background: var(--black);
+    color: var(--white);
+  }
+  .section-label {
+    font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 400;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--orange);
+  }
+  .who-inner { max-width: 1200px; margin: 0 auto; }
+  .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .who-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 80px);
+    line-height: 0.95; color: var(--white);
+  }
+  .who-title em { color: var(--orange); font-style: normal; }
+  .who-text {
+    font-size: 15px; line-height: 1.9; color: var(--muted);
+    margin-top: 28px; font-weight: 300;
+  }
+  .who-right { display: flex; flex-direction: column; gap: 3px; }
+  .who-item {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .who-item:hover { background: var(--orange); transform: translateX(6px); }
+  .who-item-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: rgba(255,255,255,0.2); min-width: 36px; }
+  .who-item:hover .who-item-num { color: rgba(255,255,255,0.4); }
+  .who-item-text { font-size: 13px; font-family: 'Unbounded', sans-serif; font-weight: 300; }
+
+  /* ======================== CLIENTS ======================== */
+  #clients {
+    padding: 100px 48px;
+    background: var(--black);
+  }
+  .clients-inner { max-width: 1200px; margin: 0 auto; }
+  .clients-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    color: var(--white); margin-bottom: 60px;
+    line-height: 1;
+  }
+  .clients-title span { color: var(--orange); }
+  .clients-marquee-wrap { overflow: hidden; position: relative; }
+  .clients-marquee-wrap::before, .clients-marquee-wrap::after {
+    content: ''; position: absolute; top: 0; bottom: 0; z-index: 2; width: 120px;
+    pointer-events: none;
+  }
+  .clients-marquee-wrap::before { left: 0; background: linear-gradient(to right, var(--black), transparent); }
+  .clients-marquee-wrap::after { right: 0; background: linear-gradient(to left, var(--black), transparent); }
+  .clients-track {
+    display: flex; gap: 0; width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+  .clients-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .client-pill {
+    padding: 16px 32px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    margin: 0 8px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px; font-weight: 300;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: border-color 0.3s, color 0.3s;
+    cursor: default;
+  }
+  .client-pill:hover { border-color: var(--orange); color: var(--white); }
+
+  /* ======================== CASES ======================== */
+  #cases {
+    padding: 120px 48px;
+    background: var(--gray);
+  }
+  .cases-inner { max-width: 1200px; margin: 0 auto; }
+  .cases-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px; flex-wrap: wrap; gap: 24px;
+  }
+  .cases-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1; color: var(--white);
+  }
+  .cases-title span { color: var(--orange); }
+  .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .case-card {
+    background: var(--black);
+    padding: 36px 28px;
+    border-radius: 4px;
+    position: relative; overflow: hidden;
+    cursor: default;
+    transition: transform 0.3s;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .case-card:hover { transform: translateY(-4px); border-color: rgba(246,86,36,0.3); }
+  .case-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--orange); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .case-card:hover::before { transform: scaleX(1); }
+  .case-tag {
+    display: inline-block; background: rgba(246,86,36,0.12);
+    color: var(--orange); font-size: 10px;
+    font-family: 'Unbounded', sans-serif; font-weight: 400;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 20px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .case-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 34px;
+    color: var(--white); line-height: 1; margin-bottom: 12px;
+  }
+  .case-desc {
+    font-size: 13px; color: var(--muted); line-height: 1.7;
+    font-weight: 300;
+  }
+  .case-result {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    font-family: 'Unbounded', sans-serif; font-size: 11px;
+    color: var(--orange); font-weight: 400;
+  }
+
+  /* ======================== MEDIA ======================== */
+  #media {
+    padding: 120px 48px;
+    background: var(--black);
+  }
+  .media-inner { max-width: 1200px; margin: 0 auto; }
+  .media-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px); color: var(--white);
+    margin-bottom: 16px; line-height: 1;
+  }
+  .media-title span { color: var(--orange); }
+  .media-sub { font-size: 14px; color: var(--muted); margin-bottom: 60px; font-weight: 300; }
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .media-row {
+    background: var(--gray);
+    padding: 28px 32px;
+    border-radius: 4px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: center;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.3s;
+  }
+  .media-row:hover { background: var(--gray2); }
+  .media-row:first-child { grid-column: 1/-1; background: rgba(246,86,36,0.08); border-color: rgba(246,86,36,0.2); }
+  .media-metric { text-align: center; }
+  .media-metric-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 36px;
+    color: var(--white); line-height: 1;
+  }
+  .media-row:first-child .media-metric-num { color: var(--orange); font-size: 52px; }
+  .media-metric-label {
+    font-size: 10px; color: var(--muted);
+    font-family: 'Unbounded', sans-serif; font-weight: 300;
+    margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* ======================== SERVICES ======================== */
+  #services {
+    padding: 120px 48px;
+    background: var(--black);
+    color: var(--white);
+  }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+  .services-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px); color: var(--white);
+    margin-bottom: 60px; line-height: 1;
+  }
+  .services-title span { color: var(--orange); }
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; }
+  .service-group {
+    background: var(--gray);
+    border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .service-group-header {
+    background: var(--black); color: var(--white);
+    padding: 18px 28px;
+    font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .service-group-header::before {
+    content: ''; width: 8px; height: 8px; background: var(--orange); border-radius: 50%;
+  }
+  .service-item {
+    padding: 18px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.2s;
+  }
+  .service-item:last-child { border-bottom: none; }
+  .service-item:hover { background: rgba(246,86,36,0.08); }
+  .service-item-name { font-size: 14px; font-weight: 400; color: var(--white); }
+  .service-item-desc { font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 300; }
+  .service-item-price {
+    font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--orange); white-space: nowrap; margin-left: 16px;
+    text-align: right;
+  }
+
+  /* ======================== PROCESS ======================== */
+  #process {
+    padding: 120px 48px;
+    background: var(--black);
+  }
+  .process-inner { max-width: 1200px; margin: 0 auto; }
+  .process-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px); color: var(--white);
+    margin-bottom: 80px; line-height: 1;
+  }
+  .process-title span { color: var(--orange); }
+  .process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1px; background: rgba(255,255,255,0.1);
+    z-index: 0;
+  }
+  .process-step { text-align: center; padding: 0 12px; position: relative; z-index: 1; }
+  .process-dot {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--gray); border: 2px solid rgba(255,255,255,0.1);
+    margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--muted);
+    transition: background 0.3s, border-color 0.3s, color 0.3s;
+  }
+  .process-step:hover .process-dot {
+    background: var(--orange); border-color: var(--orange); color: var(--white);
+  }
+  .process-step-title {
+    font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 400;
+    color: var(--white); margin-bottom: 10px; letter-spacing: 0.04em;
+  }
+  .process-step-text { font-size: 12px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* ======================== GUARANTEES ======================== */
+  #guarantees {
+    padding: 120px 48px;
+    background: var(--gray);
+  }
+  .guarantees-inner { max-width: 1200px; margin: 0 auto; }
+  .guarantees-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px); color: var(--white);
+    margin-bottom: 60px; line-height: 1;
+  }
+  .guarantees-title span { color: var(--orange); }
+  .guarantees-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .guarantee-card {
+    background: var(--black);
+    padding: 36px 28px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .guarantee-card:hover { border-color: rgba(246,86,36,0.3); }
+  .guarantee-card::after {
+    content: attr(data-num);
+    position: absolute; right: -12px; bottom: -20px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 120px;
+    color: rgba(246,86,36,0.04); line-height: 1; pointer-events: none;
+  }
+  .guarantee-icon {
+    width: 44px; height: 44px; background: rgba(246,86,36,0.12);
+    border-radius: 12px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .guarantee-icon svg { width: 20px; height: 20px; stroke: var(--orange); fill: none; }
+  .guarantee-title {
+    font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 400;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .guarantee-text { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* ======================== WHY US ======================== */
+  #why {
+    padding: 120px 48px;
+    background: var(--black);
+    color: var(--white);
+  }
+  .why-inner { max-width: 1200px; margin: 0 auto; }
+  .why-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px); color: var(--white);
+    margin-bottom: 60px; line-height: 1;
+  }
+  .why-title span { opacity: 0.4; }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .why-item {
+    background: var(--gray);
+    padding: 36px 24px; border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .why-item:hover { background: var(--gray2); }
+  .why-item-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 60px;
+    color: rgba(255,255,255,0.2); line-height: 1;
+  }
+  .why-item-title {
+    font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 400;
+    color: var(--white); margin-bottom: 12px; margin-top: 8px;
+  }
+  .why-item-text { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* ======================== CTA ======================== */
+  #cta {
+    padding: 120px 48px;
+    background: var(--black);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(246,86,36,0.1) 0%, transparent 70%);
+  }
+  .cta-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+  .cta-label {
+    font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 400;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange);
+    margin-bottom: 24px;
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 8vw, 120px);
+    line-height: 0.9; color: var(--white);
+  }
+  .cta-title span { color: var(--orange); }
+  .cta-sub {
+    font-size: 16px; color: var(--muted); margin-top: 28px;
+    font-weight: 300; line-height: 1.7;
+  }
+  .cta-contacts {
+    display: flex; justify-content: center; gap: 32px;
+    margin-top: 48px; flex-wrap: wrap;
+  }
+  .cta-contact {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 300;
+    color: var(--white); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .cta-contact:hover { color: var(--orange); }
+  .cta-contact-icon {
+    width: 40px; height: 40px; background: var(--gray);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; margin-top: 48px; flex-wrap: wrap; }
+
+  /* Footer */
+  footer {
+    padding: 40px 48px;
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  footer .logo-svg { height: 15px; }
+  footer p { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ======================== TABLET ======================== */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    nav .logo-svg { height: 15px; }
+
+    #hero { padding: 100px 20px 70px; min-height: 100svh; }
+    #who, #clients, #cases, #media, #services, #process, #guarantees, #why, #cta {
+      padding-left: 20px; padding-right: 20px;
+    }
+    #clients { padding-top: 70px; padding-bottom: 70px; }
+
+    .who-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cases-grid { grid-template-columns: 1fr 1fr; }
+    .media-grid { grid-template-columns: 1fr; }
+    .media-row:first-child { grid-column: auto; }
+    .media-row { grid-template-columns: repeat(2, 1fr); padding: 20px 20px; gap: 12px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .guarantees-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .process-steps::before { display: none; }
+
+    .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+    .stat-box:first-child { border-radius: 16px 0 0 16px; }
+    .stat-box:last-child { border-radius: 0 16px 16px 0; }
+
+    footer { flex-direction: column; text-align: center; gap: 10px; padding: 32px 20px; }
+  }
+
+  /* ======================== MOBILE ======================== */
+  @media (max-width: 600px) {
+    /* Nav */
+    nav { padding: 12px 16px; }
+    nav .logo-svg { height: 13px; }
+    nav .nav-cta { padding: 9px 18px; font-size: 10px; }
+
+    /* Hero */
+    #hero { padding: 90px 16px 60px; align-items: flex-start; }
+    .hero-tag { font-size: 9px; padding: 6px 14px; margin-bottom: 28px; }
+    .hero-title { font-size: clamp(52px, 14vw, 80px); }
+    .hero-sub { font-size: 12px; margin-top: 20px; max-width: 100%; }
+    .hero-actions { margin-top: 32px; flex-direction: column; gap: 12px; }
+    .btn-primary, .btn-ghost { width: 100%; text-align: center; padding: 15px 24px; font-size: 11px; }
+    .hero-stats {
+      grid-template-columns: 1fr;
+      margin-top: 48px; gap: 2px;
+    }
+    .stat-box { padding: 20px 20px; }
+    .stat-box:first-child { border-radius: 12px 12px 0 0; }
+    .stat-box:last-child { border-radius: 0 0 12px 12px; }
+    .stat-num { font-size: 40px; }
+    .stat-label { font-size: 11px; }
+    .hero-scroll { display: none; }
+
+    /* Sections common */
+    #who { padding: 64px 16px; }
+    #clients { padding: 64px 0 64px; }
+    #cases { padding: 64px 16px; }
+    #media { padding: 64px 16px; }
+    #services { padding: 64px 16px; }
+    #process { padding: 64px 16px; }
+    #guarantees { padding: 64px 16px; }
+    #why { padding: 64px 16px; }
+    #cta { padding: 80px 16px; }
+
+    /* Section label */
+    .section-label { font-size: 9px; margin-bottom: 16px; }
+
+    /* Who */
+    .who-grid { grid-template-columns: 1fr; gap: 32px; }
+    .who-title { font-size: clamp(38px, 10vw, 60px); }
+    .who-text { font-size: 13px; margin-top: 16px; }
+    .who-item { padding: 16px 20px; }
+    .who-item-text { font-size: 12px; }
+    .who-item-num { font-size: 22px; min-width: 28px; }
+
+    /* Clients title */
+    .clients-inner { padding: 0 16px; }
+    .clients-title { font-size: clamp(36px, 10vw, 56px); margin-bottom: 36px; }
+    .client-pill { padding: 12px 20px; font-size: 11px; }
+
+    /* Cases */
+    .cases-head { flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .cases-title { font-size: clamp(36px, 10vw, 56px); }
+    .cases-grid { grid-template-columns: 1fr; gap: 3px; }
+    .case-card { padding: 24px 20px; }
+    .case-name { font-size: 28px; }
+    .case-desc { font-size: 12px; }
+    .case-result { font-size: 10px; margin-top: 16px; padding-top: 14px; }
+
+    /* Media */
+    .media-title { font-size: clamp(36px, 10vw, 56px); }
+    .media-grid { grid-template-columns: 1fr; gap: 3px; }
+    .media-row { grid-template-columns: repeat(2, 1fr); padding: 18px 16px; gap: 10px; }
+    .media-row:first-child { grid-column: auto; }
+    .media-metric-num { font-size: 28px; }
+    .media-row:first-child .media-metric-num { font-size: 38px; }
+    .media-metric-label { font-size: 9px; }
+
+    /* Services */
+    .services-title { font-size: clamp(36px, 10vw, 56px); margin-bottom: 32px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-group-header { padding: 14px 20px; font-size: 10px; }
+    .service-item { padding: 14px 20px; flex-wrap: wrap; gap: 6px; }
+    .service-item-name { font-size: 13px; }
+    .service-item-desc { font-size: 10px; }
+    .service-item-price { font-size: 12px; margin-left: 0; }
+
+    /* Process */
+    .process-title { font-size: clamp(36px, 10vw, 56px); margin-bottom: 48px; }
+    .process-steps { grid-template-columns: 1fr; gap: 28px; }
+    .process-steps::before { display: none; }
+    .process-step { text-align: left; display: flex; align-items: flex-start; gap: 20px; padding: 0; }
+    .process-dot { margin: 0; flex-shrink: 0; width: 48px; height: 48px; font-size: 20px; }
+    .process-step-content { flex: 1; }
+    .process-step-title { font-size: 12px; margin-bottom: 6px; }
+    .process-step-text { font-size: 12px; }
+
+    /* Guarantees */
+    .guarantees-title { font-size: clamp(36px, 10vw, 56px); margin-bottom: 32px; }
+    .guarantees-grid { grid-template-columns: 1fr; gap: 3px; }
+    .guarantee-card { padding: 24px 20px; }
+    .guarantee-title { font-size: 12px; }
+    .guarantee-text { font-size: 12px; }
+
+    /* Why */
+    .why-title { font-size: clamp(36px, 10vw, 56px); margin-bottom: 32px; }
+    .why-grid { grid-template-columns: 1fr; gap: 3px; }
+    .why-item { padding: 24px 20px; }
+    .why-item-num { font-size: 44px; }
+    .why-item-title { font-size: 12px; }
+    .why-item-text { font-size: 12px; }
+
+    /* CTA */
+    .cta-title { font-size: clamp(52px, 14vw, 80px); }
+    .cta-sub { font-size: 13px; }
+    .cta-contacts { flex-direction: column; align-items: center; gap: 16px; }
+    .cta-contact { font-size: 12px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .cta-buttons .btn-primary { width: 100%; max-width: 320px; text-align: center; }
+
+    /* Footer */
+    footer { padding: 28px 16px; gap: 8px; flex-direction: column; text-align: center; }
+    footer p { font-size: 11px; }
+  }
+
+  /* ======================== SMALL PHONE ======================== */
+  @media (max-width: 380px) {
+    .hero-title { font-size: 46px; }
+    .hero-tag { font-size: 8px; }
+    .cases-grid, .guarantees-grid, .why-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <svg class="logo-svg" viewBox="0 0 149 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M27.141 12.6927C27.141 11.0011 26.2227 9.93773 23.806 9.93773H14.671C14.671 7.00143 17.0514 4.62109 19.9877 4.62109H23.4677C28.881 4.62109 31.9743 7.47275 31.9743 12.6927C31.9743 17.9127 28.881 20.7643 23.4677 20.7643H14.671C14.671 17.828 17.0514 15.4477 19.9877 15.4477H23.806C26.2227 15.4477 27.141 14.3844 27.141 12.6927Z" fill="url(#n1)"/>
+    <path d="M4.83331 12.6927C4.83331 11.0011 5.75164 9.93773 8.1683 9.93773H11.9866C14.9229 9.93773 17.3033 7.55739 17.3033 4.62109H8.50663C3.09332 4.62109 0 7.47275 0 12.6927C0 17.9127 3.09332 20.7643 8.50663 20.7643H11.9866C14.9229 20.7643 17.3033 18.384 17.3033 15.4477H8.1683C5.75164 15.4477 4.83331 14.3844 4.83331 12.6927Z" fill="#F65624"/>
+    <path d="M46.437 5.50586C48.5751 5.50586 50.4487 6.22282 51.7876 7.47852C53.1269 8.73457 53.9282 10.5267 53.9282 12.667C53.928 16.8945 50.7154 19.7891 46.437 19.7891C42.1581 19.7889 38.9274 16.7385 38.9272 12.667C38.9272 8.5373 42.1384 5.50601 46.437 5.50586ZM91.1733 5.50586C94.6887 5.5059 97.49 7.4598 98.3521 10.5352L98.3726 10.6104H95.3862L95.3696 10.5771C94.6437 9.10669 93.1337 8.22367 91.1733 8.22363C89.7991 8.22363 88.6306 8.67522 87.8062 9.4541C86.9819 10.2329 86.4976 11.3431 86.4976 12.667C86.4977 15.2505 88.447 17.0703 91.1733 17.0703C93.1139 17.0703 94.6252 16.1685 95.3706 14.7158L95.3872 14.6836H98.3726L98.3521 14.7588C97.5095 17.8348 94.6884 19.789 91.1733 19.7891C86.8943 19.7891 83.6628 16.7386 83.6626 12.667C83.6626 8.5372 86.8745 5.50586 91.1733 5.50586ZM106.887 5.50586C109.025 5.50586 110.899 6.22279 112.238 7.47852C113.577 8.73457 114.378 10.5267 114.378 12.667C114.378 16.8945 111.166 19.7891 106.887 19.7891C102.608 19.789 99.3766 16.7385 99.3765 12.667C99.3765 8.53727 102.588 5.50596 106.887 5.50586ZM58.7212 5.79688V13.0742C58.7212 15.3565 60.2337 17.0127 62.272 17.0127C63.3135 17.0127 64.1994 16.6114 64.8257 15.9209C65.4523 15.2299 65.8218 14.2455 65.8218 13.0742V5.79688H68.6567V13.0742C68.6567 16.8484 66.0724 19.7304 62.272 19.7305C58.5496 19.7305 55.8872 16.8489 55.8872 13.0742V5.79688H58.7212ZM82.7515 5.79688V8.41797H77.9771V19.498H75.1431V8.41797H70.3306V5.79688H82.7515ZM119.889 5.79688L119.905 5.83203L124.235 16.0469L128.547 5.83301L128.563 5.79688H132.115V19.498H129.28V11.0117L125.648 19.4619L125.632 19.498H122.819L122.803 19.4619L119.171 10.9756V19.498H116.337V5.79688H119.889ZM146.019 5.79688V8.41797H137.52V11.3271H145.708V13.9482H137.52V16.8574H146.019V19.498H134.685V5.79688H146.019ZM46.437 8.22363C45.0628 8.2237 43.8942 8.67515 43.0698 9.4541C42.2456 10.2329 41.7612 11.3431 41.7612 12.667C41.7614 15.2504 43.7108 17.0702 46.437 17.0703C47.8307 17.0703 48.9944 16.6143 49.8091 15.8379C50.6235 15.0616 51.0932 13.9618 51.0933 12.667C51.0933 11.3426 50.6235 10.2327 49.8091 9.4541C48.9945 8.67544 47.8309 8.22363 46.437 8.22363ZM106.887 8.22363C105.513 8.22368 104.344 8.67516 103.52 9.4541C102.696 10.2329 102.211 11.3431 102.211 12.667C102.212 15.2504 104.161 17.0702 106.887 17.0703C108.281 17.0703 109.445 16.6143 110.259 15.8379C111.074 15.0616 111.543 13.9618 111.543 12.667C111.543 11.3426 111.074 10.2327 110.259 9.4541C109.445 8.67541 108.281 8.22363 106.887 8.22363Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.117986"/>
+    <defs>
+      <linearGradient id="n1" x1="31.9743" y1="12.6927" x2="15.478" y2="12.6927" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#F65624"/><stop offset="1" stop-color="#F65624" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <a href="#cta" class="nav-cta">Обсудить проект</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Агентство полного цикла · с 2021 года</div>
+    <h1 class="hero-title">Маркетинг,<br>который даёт<br><span>результат</span></h1>
+    <p class="hero-sub">Стратегия, контент, реклама, дизайн — всё под одной крышей. От идеи до роста продаж.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Получить КП</a>
+      <a href="#cases" class="btn-ghost">Смотреть кейсы</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Реализованных проектов</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3.9М</div>
+        <div class="stat-label">Просмотров одного поста</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2.5М₽</div>
+        <div class="stat-label">Продаж за 1 месяц (Alliance)</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Скролл</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section id="who">
+  <div class="who-inner">
+    <div class="section-label reveal">О нас</div>
+    <div class="who-grid">
+      <div class="reveal reveal-delay-1">
+        <h2 class="who-title">Создаём маркетинг,<br>который <em>работает</em></h2>
+        <p class="who-text">Мы — команда профессионалов, работающих с 2021 года. Наша цель — не просто продвижение, а рост продаж, повышение узнаваемости и создание сильных брендов.<br><br>Ведём проекты комплексно: от разработки стратегии до реализации рекламных кампаний.</p>
+      </div>
+      <div class="who-right reveal reveal-delay-2">
+        <div class="who-item"><span class="who-item-num">12</span><span class="who-item-text">Специалистов в команде</span></div>
+        <div class="who-item"><span class="who-item-num">4+</span><span class="who-item-text">Лет на рынке</span></div>
+        <div class="who-item"><span class="who-item-num">100%</span><span class="who-item-text">Комплексный подход без подрядчиков</span></div>
+        <div class="who-item"><span class="who-item-num">∞</span><span class="who-item-text">Правки до вашего полного одобрения</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="clients-inner">
+    <div class="section-label reveal" style="color:var(--orange);">Клиенты</div>
+    <h2 class="clients-title reveal">Проекты, с которыми<br>мы <span>работали</span></h2>
+  </div>
+  <div class="clients-marquee-wrap">
+    <div class="clients-track" id="marqueeTrack">
+      <span class="client-pill">Marwa Premium</span>
+      <span class="client-pill">Halimbekaul</span>
+      <span class="client-pill">Musafir Trans</span>
+      <span class="client-pill">Alliance</span>
+      <span class="client-pill">ЭльСАМ</span>
+      <span class="client-pill">GurMeat Restaurant</span>
+      <span class="client-pill">Plus Petrol</span>
+      <span class="client-pill">Etalon UAE</span>
+      <span class="client-pill">СК Стандарт</span>
+      <span class="client-pill">40+ заведений</span>
+      <span class="client-pill">Marwa Premium</span>
+      <span class="client-pill">Halimbekaul</span>
+      <span class="client-pill">Musafir Trans</span>
+      <span class="client-pill">Alliance</span>
+      <span class="client-pill">ЭльСАМ</span>
+      <span class="client-pill">GurMeat Restaurant</span>
+      <span class="client-pill">Plus Petrol</span>
+      <span class="client-pill">Etalon UAE</span>
+      <span class="client-pill">СК Стандарт</span>
+      <span class="client-pill">40+ заведений</span>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="cases-inner">
+    <div class="cases-head reveal">
+      <h2 class="cases-title">Наши <span>кейсы</span></h2>
+      <div class="section-label" style="margin-bottom:0;">10 проектов</div>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <span class="case-tag">Производство</span>
+        <div class="case-name">Halimbekaul</div>
+        <p class="case-desc">Фабрика мороженого №1 на Кавказе (с 2000 года). Ежегодные запуски новинок с успешными рекламными кампаниями.</p>
+        <div class="case-result">↑ 3,9 млн просмотров одного поста</div>
+      </div>
+      <div class="case-card reveal reveal-delay-1">
+        <span class="case-tag">Личный бренд</span>
+        <div class="case-name">Musafir Trans</div>
+        <p class="case-desc">Личный бренд блогера и бизнесмена. Выстраивание присутствия в соцсетях, контент-стратегия, видеопроизводство.</p>
+        <div class="case-result">↑ Рост аудитории в соцсетях</div>
+      </div>
+      <div class="case-card reveal reveal-delay-2">
+        <span class="case-tag">Туризм / Религия</span>
+        <div class="case-name">Marwa Premium</div>
+        <p class="case-desc">Ведущая компания по организации Умры и Хаджа на Кавказе. Продвижение в сезон, контент-стратегия.</p>
+        <div class="case-result">↑ Рост заявок в сезон</div>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-tag">АЗС / Сеть</span>
+        <div class="case-name">Plus Petrol</div>
+        <p class="case-desc">Сеть АЗС. Повышение узнаваемости бренда, контент для соцсетей, рекламные кампании по всему региону.</p>
+        <div class="case-result">↑ Узнаваемость бренда</div>
+      </div>
+      <div class="case-card reveal reveal-delay-1">
+        <span class="case-tag">Недвижимость / ОАЭ</span>
+        <div class="case-name">Etalon UAE</div>
+        <p class="case-desc">Брокерская компания, продающая недвижимость в ОАЭ. Разработка брендбука, контент-стратегия для международного рынка.</p>
+        <div class="case-result">↑ Выход на международный рынок</div>
+      </div>
+      <div class="case-card reveal reveal-delay-2">
+        <span class="case-tag">Торговля</span>
+        <div class="case-name">Alliance</div>
+        <p class="case-desc">Компания-поставщик товаров из Китая. Запуск полноценного маркетинга с нуля за 1 месяц.</p>
+        <div class="case-result">↑ 1000+ заявок · 2.5 млн ₽ продаж</div>
+      </div>
+      <div class="case-card reveal">
+        <span class="case-tag">Ресторан</span>
+        <div class="case-name">GurMeat</div>
+        <p class="case-desc">Стейкхаус, привлекающий гостей со всего Дагестана. Контент-съёмка, SMM, таргетированная реклама.</p>
+        <div class="case-result">↑ Рост бронирований</div>
+      </div>
+      <div class="case-card reveal reveal-delay-1">
+        <span class="case-tag">Строительство</span>
+        <div class="case-name">ЭльСАМ</div>
+        <p class="case-desc">Полная упаковка ЖК «Империал»: сайт, баннеры, рекламные кампании. 2,4 года сотрудничества.</p>
+        <div class="case-result">↑ Сотни проданных квартир</div>
+      </div>
+      <div class="case-card reveal reveal-delay-2">
+        <span class="case-tag">Строительство</span>
+        <div class="case-name">СК Стандарт</div>
+        <p class="case-desc">Полная упаковка: презентация, сайт, каталоги, баннеры. Продвижение через таргет и контекст.</p>
+        <div class="case-result">↑ Генерация заявок на объекты</div>
+      </div>
+      <div class="case-card reveal" style="grid-column: span 1;">
+        <span class="case-tag">Общепит</span>
+        <div class="case-name">40+ заведений</div>
+        <p class="case-desc">Рестораны, кафе, стейкхаусы, доставки и фудкорты по всему Кавказу. Контент, SMM, таргет, электронные меню.</p>
+        <div class="case-result">↑ Рост посещаемости и среднего чека</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section id="media">
+  <div class="media-inner">
+    <div class="section-label reveal" style="color:var(--orange);">Медиа-результаты</div>
+    <h2 class="media-title reveal">Цифры, которые<br>говорят <span>за нас</span></h2>
+    <p class="media-sub reveal">Реальная статистика наших публикаций</p>
+    <div class="media-grid reveal">
+      <div class="media-row">
+        <div class="media-metric"><div class="media-metric-num">3.9М</div><div class="media-metric-label">Просмотры</div></div>
+        <div class="media-metric"><div class="media-metric-num">347К</div><div class="media-metric-label">Лайки</div></div>
+        <div class="media-metric"><div class="media-metric-num">25К</div><div class="media-metric-label">Репосты</div></div>
+        <div class="media-metric"><div class="media-metric-num">33К</div><div class="media-metric-label">Сохранения</div></div>
+      </div>
+      <div class="media-row">
+        <div class="media-metric"><div class="media-metric-num">1.1М</div><div class="media-metric-label">Просмотры</div></div>
+        <div class="media-metric"><div class="media-metric-num">23К</div><div class="media-metric-label">Лайки</div></div>
+        <div class="media-metric"><div class="media-metric-num">5.3К</div><div class="media-metric-label">Сохранения</div></div>
+        <div class="media-metric"><div class="media-metric-num">—</div><div class="media-metric-label">&nbsp;</div></div>
+      </div>
+      <div class="media-row">
+        <div class="media-metric"><div class="media-metric-num">730К</div><div class="media-metric-label">Просмотры</div></div>
+        <div class="media-metric"><div class="media-metric-num">29К</div><div class="media-metric-label">Лайки</div></div>
+        <div class="media-metric"><div class="media-metric-num">22К</div><div class="media-metric-label">Репосты</div></div>
+        <div class="media-metric"><div class="media-metric-num">—</div><div class="media-metric-label">&nbsp;</div></div>
+      </div>
+      <div class="media-row">
+        <div class="media-metric"><div class="media-metric-num">619К</div><div class="media-metric-label">Просмотры</div></div>
+        <div class="media-metric"><div class="media-metric-num">21К</div><div class="media-metric-label">Лайки</div></div>
+        <div class="media-metric"><div class="media-metric-num">12К</div><div class="media-metric-label">Репосты</div></div>
+        <div class="media-metric"><div class="media-metric-num">—</div><div class="media-metric-label">&nbsp;</div></div>
+      </div>
+      <div class="media-row">
+        <div class="media-metric"><div class="media-metric-num">586К</div><div class="media-metric-label">Просмотры</div></div>
+        <div class="media-metric"><div class="media-metric-num">9.9К</div><div class="media-metric-label">Лайки</div></div>
+        <div class="media-metric"><div class="media-metric-num">8.6К</div><div class="media-metric-label">Репосты</div></div>
+        <div class="media-metric"><div class="media-metric-num">—</div><div class="media-metric-label">&nbsp;</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="section-label reveal" style="color:var(--orange);">Услуги и цены</div>
+    <h2 class="services-title reveal">Что мы <span>делаем</span></h2>
+    <div class="services-grid">
+      <div class="service-group reveal">
+        <div class="service-group-header">Веб-разработка</div>
+        <div class="service-item">
+          <div><div class="service-item-name">Лендинг</div><div class="service-item-desc">Одностраничный продающий сайт</div></div>
+          <div class="service-item-price">от 90 000 ₽</div>
+        </div>
+        <div class="service-item">
+          <div><div class="service-item-name">Корпоративный сайт</div><div class="service-item-desc">Многостраничный с полной функциональностью</div></div>
+          <div class="service-item-price">от 130 000 ₽</div>
+        </div>
+        <div class="service-item">
+          <div><div class="service-item-name">Интернет-магазин</div><div class="service-item-desc">Каталог, корзина, оплата</div></div>
+          <div class="service-item-price">от 155 000 ₽</div>
+        </div>
+      </div>
+      <div class="service-group reveal reveal-delay-1">
+        <div class="service-group-header">Брендинг и дизайн</div>
+        <div class="service-item">
+          <div><div class="service-item-name">Брендбук</div><div class="service-item-desc">От стратегии до визуала</div></div>
+          <div class="service-item-price">150 000 ₽</div>
+        </div>
+        <div class="service-item">
+          <div><div class="service-item-name">Фирменный стиль</div><div class="service-item-desc">Цвета, шрифты, носители</div></div>
+          <div class="service-item-price">70 000 ₽</div>
+        </div>
+        <div class="service-item">
+          <div><div class="service-item-name">Логотип</div><div class="service-item-desc">Профессиональный логотип бренда</div></div>
+          <div class="service-item-price">25 000 ₽</div>
+        </div>
+      </div>
+      <div class="service-group reveal reveal-delay-2">
+        <div class="service-group-header">Реклама и контент</div>
+        <div class="service-item">
+          <div><div class="service-item-name">Билборд баннер</div><div class="service-item-desc">Дизайн наружной рекламы</div></div>
+          <div class="service-item-price">7 000 ₽</div>
+        </div>
+        <div class="service-item">
+          <div><div class="service-item-name">Видео баннер</div><div class="service-item-desc">Анимированный баннер для диджитал</div></div>
+          <div class="service-item-price">10 000 ₽</div>
+        </div>
+        <div class="service-item">
+          <div><div class="service-item-name">Маркетинг / SMM / Продакшн</div><div class="service-item-desc">Таргет, контент, видео</div></div>
+          <div class="service-item-price">Обсуждается</div>
+        </div>
+      </div>
+      <div class="service-group reveal reveal-delay-3">
+        <div class="service-group-header">Цифровые продукты</div>
+        <div class="service-item">
+          <div><div class="service-item-name">Электронное меню</div><div class="service-item-desc">QR-меню с управлением онлайн</div></div>
+          <div class="service-item-price">от 55 000 ₽</div>
+        </div>
+        <div class="service-item">
+          <div><div class="service-item-name">Telegram-боты</div><div class="service-item-desc">Автоматизация бизнеса</div></div>
+          <div class="service-item-price">Обсуждается</div>
+        </div>
+        <div class="service-item">
+          <div><div class="service-item-name">VPN-сервисы</div><div class="service-item-desc">Корпоративные решения</div></div>
+          <div class="service-item-price">Обсуждается</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-inner">
+    <div class="section-label reveal" style="color:var(--orange);">Как мы работаем</div>
+    <h2 class="process-title reveal">5 шагов<br>к <span>результату</span></h2>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-dot">1</div>
+        <div class="process-step-content">
+          <div class="process-step-title">Бриф</div>
+          <div class="process-step-text">Изучаем ваш бизнес, цели, аудиторию и конкурентов</div>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="process-dot">2</div>
+        <div class="process-step-content">
+          <div class="process-step-title">Стратегия</div>
+          <div class="process-step-text">Разрабатываем медиаплан, определяем каналы и KPI</div>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="process-dot">3</div>
+        <div class="process-step-content">
+          <div class="process-step-title">Производство</div>
+          <div class="process-step-text">Снимаем, монтируем, проектируем, пишем тексты</div>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="process-dot">4</div>
+        <div class="process-step-content">
+          <div class="process-step-title">Запуск</div>
+          <div class="process-step-text">Запускаем кампании, ведём соцсети по контент-плану</div>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="process-dot">5</div>
+        <div class="process-step-content">
+          <div class="process-step-title">Аналитика</div>
+          <div class="process-step-text">Ежемесячные отчёты с охватами, заявками и продажами</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEES -->
+<section id="guarantees">
+  <div class="guarantees-inner">
+    <div class="section-label reveal" style="color:var(--orange);">Гарантии</div>
+    <h2 class="guarantees-title reveal">Берём<br><span>ответственность</span></h2>
+    <div class="guarantees-grid">
+      <div class="guarantee-card reveal" data-num="1">
+        <div class="guarantee-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+        </div>
+        <div class="guarantee-title">Фиксированные сроки</div>
+        <p class="guarantee-text">Прописываем дедлайны в договоре и соблюдаем их. Нарушили — делаем правки за наш счёт.</p>
+      </div>
+      <div class="guarantee-card reveal reveal-delay-1" data-num="2">
+        <div class="guarantee-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+        </div>
+        <div class="guarantee-title">Правки без доплаты</div>
+        <p class="guarantee-text">Итерации правок включены в каждый проект. Работаем до вашего полного одобрения.</p>
+      </div>
+      <div class="guarantee-card reveal reveal-delay-2" data-num="3">
+        <div class="guarantee-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="guarantee-title">Прозрачность</div>
+        <p class="guarantee-text">Вы всегда знаете, на каком этапе проект. Никаких пропаданий и «мы работаем».</p>
+      </div>
+      <div class="guarantee-card reveal" data-num="4">
+        <div class="guarantee-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="guarantee-title">Договор</div>
+        <p class="guarantee-text">Работаем официально. Все условия фиксируются в договоре — ваши деньги защищены.</p>
+      </div>
+      <div class="guarantee-card reveal reveal-delay-1" data-num="5">
+        <div class="guarantee-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <div class="guarantee-title">Конфиденциальность</div>
+        <p class="guarantee-text">Не публикуем материалы, статистику и рабочие процессы без вашего согласия.</p>
+      </div>
+      <div class="guarantee-card reveal reveal-delay-2" data-num="6">
+        <div class="guarantee-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="guarantee-title">Замена специалиста</div>
+        <p class="guarantee-text">Если что-то идёт не так по вине исполнителя — заменим специалиста без потери сроков.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-inner">
+    <div class="section-label reveal" style="color:rgba(255,255,255,0.6);">Почему выбирают нас</div>
+    <h2 class="why-title reveal">Наши <span>преимущества</span></h2>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-item-num">01</div>
+        <div class="why-item-title">Опыт с крупными брендами</div>
+        <p class="why-item-text">В портфеле федеральные и международные проекты. Мы знаем, как работать с большими задачами.</p>
+      </div>
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-item-num">02</div>
+        <div class="why-item-title">Результаты в цифрах</div>
+        <p class="why-item-text">Каждый проект сопровождается аналитикой и отчётностью. Без красивых слов — только данные.</p>
+      </div>
+      <div class="why-item reveal reveal-delay-2">
+        <div class="why-item-num">03</div>
+        <div class="why-item-title">Комплексный подход</div>
+        <p class="why-item-text">Берём задачу целиком, без передачи на сторону. Все специалисты в штате.</p>
+      </div>
+      <div class="why-item reveal reveal-delay-3">
+        <div class="why-item-num">04</div>
+        <div class="why-item-title">Креатив, который продаёт</div>
+        <p class="why-item-text">Нестандартные идеи с фокусом на продажи. Выделяемся из потока контента.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <div class="cta-label reveal">Готовы к результату?</div>
+    <h2 class="cta-title reveal">Обсудим<br>ваш <span>проект</span></h2>
+    <p class="cta-sub reveal">Свяжитесь с нами — расскажем о возможностях, посчитаем стоимость и ответим на все вопросы.</p>
+    <div class="cta-contacts reveal">
+      <a href="https://wa.me/79332092010" class="cta-contact">
+        <div class="cta-contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F65624" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        +7 933 209 20 10
+      </a>
+      <a href="https://instagram.com/outcome.cc" class="cta-contact">
+        <div class="cta-contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F65624" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        @outcome.cc
+      </a>
+    </div>
+    <div class="cta-buttons reveal">
+      <a href="https://wa.me/79332092010" class="btn-primary">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <svg class="logo-svg" viewBox="0 0 149 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M27.141 12.6927C27.141 11.0011 26.2227 9.93773 23.806 9.93773H14.671C14.671 7.00143 17.0514 4.62109 19.9877 4.62109H23.4677C28.881 4.62109 31.9743 7.47275 31.9743 12.6927C31.9743 17.9127 28.881 20.7643 23.4677 20.7643H14.671C14.671 17.828 17.0514 15.4477 19.9877 15.4477H23.806C26.2227 15.4477 27.141 14.3844 27.141 12.6927Z" fill="url(#f1)"/>
+    <path d="M4.83331 12.6927C4.83331 11.0011 5.75164 9.93773 8.1683 9.93773H11.9866C14.9229 9.93773 17.3033 7.55739 17.3033 4.62109H8.50663C3.09332 4.62109 0 7.47275 0 12.6927C0 17.9127 3.09332 20.7643 8.50663 20.7643H11.9866C14.9229 20.7643 17.3033 18.384 17.3033 15.4477H8.1683C5.75164 15.4477 4.83331 14.3844 4.83331 12.6927Z" fill="#F65624"/>
+    <path d="M46.437 5.50586C48.5751 5.50586 50.4487 6.22282 51.7876 7.47852C53.1269 8.73457 53.9282 10.5267 53.9282 12.667C53.928 16.8945 50.7154 19.7891 46.437 19.7891C42.1581 19.7889 38.9274 16.7385 38.9272 12.667C38.9272 8.5373 42.1384 5.50601 46.437 5.50586ZM91.1733 5.50586C94.6887 5.5059 97.49 7.4598 98.3521 10.5352L98.3726 10.6104H95.3862L95.3696 10.5771C94.6437 9.10669 93.1337 8.22367 91.1733 8.22363C89.7991 8.22363 88.6306 8.67522 87.8062 9.4541C86.9819 10.2329 86.4976 11.3431 86.4976 12.667C86.4977 15.2505 88.447 17.0703 91.1733 17.0703C93.1139 17.0703 94.6252 16.1685 95.3706 14.7158L95.3872 14.6836H98.3726L98.3521 14.7588C97.5095 17.8348 94.6884 19.789 91.1733 19.7891C86.8943 19.7891 83.6628 16.7386 83.6626 12.667C83.6626 8.5372 86.8745 5.50586 91.1733 5.50586ZM106.887 5.50586C109.025 5.50586 110.899 6.22279 112.238 7.47852C113.577 8.73457 114.378 10.5267 114.378 12.667C114.378 16.8945 111.166 19.7891 106.887 19.7891C102.608 19.789 99.3766 16.7385 99.3765 12.667C99.3765 8.53727 102.588 5.50596 106.887 5.50586ZM58.7212 5.79688V13.0742C58.7212 15.3565 60.2337 17.0127 62.272 17.0127C63.3135 17.0127 64.1994 16.6114 64.8257 15.9209C65.4523 15.2299 65.8218 14.2455 65.8218 13.0742V5.79688H68.6567V13.0742C68.6567 16.8484 66.0724 19.7304 62.272 19.7305C58.5496 19.7305 55.8872 16.8489 55.8872 13.0742V5.79688H58.7212ZM82.7515 5.79688V8.41797H77.9771V19.498H75.1431V8.41797H70.3306V5.79688H82.7515ZM119.889 5.79688L119.905 5.83203L124.235 16.0469L128.547 5.83301L128.563 5.79688H132.115V19.498H129.28V11.0117L125.648 19.4619L125.632 19.498H122.819L122.803 19.4619L119.171 10.9756V19.498H116.337V5.79688H119.889ZM146.019 5.79688V8.41797H137.52V11.3271H145.708V13.9482H137.52V16.8574H146.019V19.498H134.685V5.79688H146.019ZM46.437 8.22363C45.0628 8.2237 43.8942 8.67515 43.0698 9.4541C42.2456 10.2329 41.7612 11.3431 41.7612 12.667C41.7614 15.2504 43.7108 17.0702 46.437 17.0703C47.8307 17.0703 48.9944 16.6143 49.8091 15.8379C50.6235 15.0616 51.0932 13.9618 51.0933 12.667C51.0933 11.3426 50.6235 10.2327 49.8091 9.4541C48.9945 8.67544 47.8309 8.22363 46.437 8.22363ZM106.887 8.22363C105.513 8.22368 104.344 8.67516 103.52 9.4541C102.696 10.2329 102.211 11.3431 102.211 12.667C102.212 15.2504 104.161 17.0702 106.887 17.0703C108.281 17.0703 109.445 16.6143 110.259 15.8379C111.074 15.0616 111.543 13.9618 111.543 12.667C111.543 11.3426 111.074 10.2327 110.259 9.4541C109.445 8.67541 108.281 8.22363 106.887 8.22363Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.117986"/>
+    <defs>
+      <linearGradient id="f1" x1="31.9743" y1="12.6927" x2="15.478" y2="12.6927" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#F65624"/><stop offset="1" stop-color="#F65624" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <p>© 2024 OUTCOME. Агентство полного цикла маркетинга и контента</p>
+  <p style="color:#555;">+7 933 209 20 10 · @outcome.cc</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCounter(el, target, suffix) {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current) + (suffix || '');
+    }, 16);
+  }
+
+  // Animate stat numbers when hero is visible
+  const statNums = document.querySelectorAll('.stat-num');
+  let statsAnimated = false;
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting && !statsAnimated) {
+        statsAnimated = true;
+        animateCounter(statNums[0], 40, '+');
+        // leave others as is (they have text)
+      }
+    });
+  }, { threshold: 0.5 });
+  if(statNums[0]) statsObs.observe(statNums[0]);
+</script>
+</body>
+</html>
